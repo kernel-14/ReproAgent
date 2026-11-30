@@ -73,6 +73,14 @@ python run_paperbench.py rice --data-root /path/to/paperbench_data --stage gener
 
 Outputs are written to `output/reproagent/<run-id>/`. The PaperBench benchmark and data format are documented in the [PaperBench repository](https://github.com/openai/frontier-evals/tree/main/project/paperbench).
 
+The scripts in `experiment_runners/` run the full suite or a list of paper IDs. They stop at the first case failure by default. To attempt the remaining independent papers, set `REPROAGENT_KEEP_GOING=1`:
+
+```bash
+REPROAGENT_KEEP_GOING=1 bash experiment_runners/run_main_experiment.sh rice pinn
+```
+
+In this mode each failed case is logged to stderr with its paper ID, run ID, and exit status. After the batch, the script returns the first failure status, or zero when all cases succeeded. An interrupted process or a missing executable still stops the batch immediately. The same option works for both ablation scripts.
+
 ## 4. Experiments and Findings
 
 We evaluate on PaperBench Code-Dev, a 20-task suite of ICML 2024 paper-reproduction problems. Scores are macro-averaged percentages; higher is better.
